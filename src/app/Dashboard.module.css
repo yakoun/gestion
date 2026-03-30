@@ -1,0 +1,172 @@
+.dashboard {
+  animation: fadeIn 0.4s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.welcome {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.dateDisplay {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Crisp Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.statCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.2s ease-in-out;
+  box-shadow: var(--shadow);
+}
+
+.statCard:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.statChange {
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.increase { color: var(--success); }
+.decrease { color: var(--danger); }
+
+.statMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Crisp Main Content */
+.mainContentGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.chartContainer {
+  height: 380px;
+  padding-top: 16px;
+}
+
+.catGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.catCard {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.catLabel { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.catVal { font-size: 20px; font-weight: 800; color: var(--text); }
+
+.alertList { display: flex; flex-direction: column; gap: 16px; }
+.alertItem { display: flex; flex-direction: column; gap: 8px; }
+.alertInfo { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.alertBar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.alertFill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+.tableArea { margin-top: 32px; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; min-width: 600px; }
+.table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); padding: 16px; border-bottom: 2px solid var(--bg); letter-spacing: 0.1em; }
+.table td { padding: 16px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 500; }
+
+@media (max-width: 1200px) {
+  .mainContentGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1100px) {
+  .statsGrid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .statsGrid { grid-template-columns: 1fr; }
+  .tableArea th:nth-child(2), .tableArea td:nth-child(2) { display: none; }
+}
